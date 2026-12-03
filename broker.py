@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 import sqlite3
+import time
 from pathlib import Path
 
 def checked(cfg, req):
@@ -27,9 +28,17 @@ def checked(cfg, req):
 def ssh(cfg, args):
     return subprocess.run(["ssh","-oBatchMode=yes","-oForwardAgent=no","-oConnectTimeout=15","--",cfg["ssh_alias"],*args],check=True,capture_output=True,text=True,timeout=60).stdout.strip()
 
-def submit(cfg, req, db):
+def submit(cfg, req, db, retry_job=None):
     checked(cfg, req)
     key = hashlib.sha256(json.dumps(req,sort_keys=True).encode()).hexdigest()
+    if retry_job is not None:
+        original = db.execute("SELECT job FROM jobs WHERE key=?", (key,)).fetchone()
+        if original != (retry_job,) or not re.fullmatch(r"[0-9]+", retry_job):
+            raise ValueError("retry must match original request and job")
+        state, _ = observe(cfg, retry_job)
+        if state not in {"NODE_FAIL", "PREEMPTED"}:
+            raise ValueError("only a confirmed infrastructure failure is eligible")
+        key = "retry:" + key
     db.execute("BEGIN IMMEDIATE")
     if db.execute("SELECT 1 FROM jobs WHERE key=?", (key,)).fetchone():
         db.rollback()
@@ -50,23 +59,60 @@ def submit(cfg, req, db):
     db.commit()
     return job
 
+def observe(cfg, job):
+    """Read the allocation row. Missing accounting is inconclusive."""
+    queue = ssh(cfg, ["squeue", "--me", "-h", "-o", "%i,%T"])
+    for row in queue.splitlines():
+        identity, _, state = row.partition(",")
+        if identity == job and state:
+            return state, None
+    rows = ssh(cfg, ["sacct", "-n", "-P", "-j", job, "--format=JobIDRaw,State,ExitCode"])
+    for row in rows.splitlines():
+        fields = row.split("|")
+        if len(fields) == 3 and fields[0] == job and fields[1].strip():
+            return fields[1].split()[0], fields[2]
+    return "UNKNOWN", None
+
+
+def watch(cfg, job, interval, polls):
+    terminal = {"COMPLETED", "CANCELLED", "FAILED", "OUT_OF_MEMORY", "TIMEOUT",
+                "NODE_FAIL", "PREEMPTED", "BOOT_FAIL", "DEADLINE"}
+    for index in range(polls):
+        state, code = observe(cfg, job)
+        print(json.dumps({"job": job, "state": state, "exit": code}), flush=True)
+        if state in terminal:
+            return 0 if state == "COMPLETED" and code == "0:0" else 1
+        if index + 1 < polls:
+            time.sleep(interval)
+    return 2
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("config",type=Path)
     p.add_argument("ledger",type=Path)
-    p.add_argument("operation",choices=["submit","status"])
+    p.add_argument("operation",choices=["submit","status","watch","retry"])
     p.add_argument("request")
+    p.add_argument("--original-job", help="operator-reviewed first attempt for retry")
+    p.add_argument("--interval", type=int, default=120)
+    p.add_argument("--polls", type=int, default=30)
     a=p.parse_args()
+    if a.interval < 60 or a.polls < 1:
+        p.error("interval must be at least 60 seconds and polls positive")
+    if (a.operation == "retry") != (a.original_job is not None):
+        p.error("retry requires --original-job")
     cfg=json.loads(a.config.read_text())
     if cfg.get("enabled") is not True:
         p.error("broker disabled")
     with sqlite3.connect(a.ledger) as db:
         db.execute("CREATE TABLE IF NOT EXISTS jobs (key TEXT PRIMARY KEY, job TEXT NOT NULL)")
-        if a.operation=="submit":
-            print(submit(cfg,json.loads(Path(a.request).read_text()),db))
+        if a.operation in ("submit", "retry"):
+            print(submit(cfg,json.loads(Path(a.request).read_text()),db,a.original_job))
         else:
             if not re.fullmatch(r"[0-9]+",a.request) or not db.execute("SELECT 1 FROM jobs WHERE job=?",(a.request,)).fetchone():
                 p.error("unknown broker job")
+            if a.operation == "watch":
+                raise SystemExit(watch(cfg, a.request, a.interval, a.polls))
             print(ssh(cfg,["squeue","-h","-j",a.request,"-o","%i,%T,%M"]))
 
 if __name__=="__main__":
