@@ -1,35 +1,29 @@
-# MSI Research Harness
+# MSI Research Harness v0.2
 
-Minimal, reusable starter for AI-assisted research with Codex or Claude Code and Minnesota Supercomputing Institute (MSI).
-
-**Experimental community template; not an official UMN/MSI product.** Start with public or explicitly approved data only. Confirm university policy before sending research content to an AI service.
+Community starter, not an official UMN/MSI product. Local agent autonomy with a separate trusted HPC broker. Use only data approved for the selected AI service.
 
 ## Quick start
 
-1. Clone this template into a dedicated local workspace, ideally a separate OS account or VM. Copy only approved project code and synthetic/public data into it.
-2. Start Codex or Claude Code in that workspace with sandboxing and per-command approval enabled. Do not use unrestricted modes. Do not expose SSH keys, agent sockets, API credentials, host home directories or other projects to the agent. Review the installed client's current sandbox settings.
-3. Use your normal MSI SSH login and Duo authentication **outside the agent session**. Create a dedicated project directory in your authorized MSI storage. Transfer reviewed files manually using your normal MSI workflow.
-4. On MSI, review slurm/smoke.sbatch, set your authorized account/partition if required, then run `sbatch slurm/smoke.sbatch` yourself. Monitor with `squeue -u "$USER"` and inspect the job log. No GPU required for this smoke test.
-5. Return only reviewed, non-sensitive metrics and logs to the agent for analysis. Record code revision, parameters, job ID and results.
+Install Docker and create a **dedicated** project directory containing only approved files (including AGENTS.md and CLAUDE.md). Do not mount your home directory, Docker socket, SSH agent, credentials, other projects, or sensitive data. Inspect the project for secrets and nested mounts first.
 
-## Security boundary
+Run `bash launch.sh /path/to/project codex` or replace codex with claude. Authenticate using the client's supported login flow inside the container; temporary authentication state disappears on exit. Client versions are currently unpinned: review and pin before production. Container network access is enabled for AI service access; approved project contents may be transmitted. The container can read its own system files and write temporary files, but only the project is intentionally mounted from the host. Docker is not an absolute security guarantee. Keep Docker updated and consider a separate VM for higher assurance. Linux host file ownership may need adjustment; do not make sensitive files world-writable.
 
-AGENTS.md and CLAUDE.md are instructions, not security boundaries. The local sandbox does not constrain remote jobs. Even a fixed SSH wrapper cannot safely isolate arbitrary Python or Slurm scripts running as your normal user. Do not grant an agent direct SSH, credentials, or unattended submission in this starter. Ask MSI about supported separate execution identities or isolation before enabling remote autonomy. A container alone is insufficient if sensitive directories or sockets are mounted.
+## Agate workflow
 
-Use the example policy as a human-reviewed checklist; it is not an enforced quota. Actual limits must be enforced by administrators or a trusted broker. Do not bypass MFA. Never compute on login nodes.
+1. Consult https://userdocs.msi.umn.edu/ and https://it.umn.edu/services-technologies/resources/artificial-intelligence-appropriate-use for current access and AI rules. Confirm unattended submissions with MSI. Never bypass Duo. Configure an authorized SSH alias (agate) using MSI's current instructions; authenticate as the operator. BatchMode fails if interaction is needed.
+2. Independently review and install a fixed Slurm script in an authorized MSI project directory, outside agent-writable paths. The supplied smoke.sbatch is CPU-only. Set actual approved account and partition; GPU scripts require a suitable reviewed workload and partition.
+3. Copy broker.py and broker.example.json into a trusted operator-only directory, **outside the agent mount**; set enabled=true only after review. Keep ledger there too. Do not expose SSH credentials to the agent.
+4. Agent creates requests like examples/request.json. A trusted operator can process them with `python3 broker.py /trusted/config.json /trusted/ledger.db submit /project/requests/request.json`. For monitoring use `python3 broker.py /trusted/config.json /trusted/ledger.db status JOBID`. These operations need no per-job interaction after authorization and a valid SSH session. An external operator-managed scheduler may invoke the broker; no watcher is installed in v0.2.
+5. Return reviewed non-sensitive results to the project. Agent analyzes and iterates locally.
 
-## Files
+The broker permits only a fixed script and numeric resource parameters; duplicate requests and lifetime submission count are tracked in SQLite. A failed or uncertain submission consumes a reservation until manual reconciliation. No arbitrary remote commands, file transfers, cancellation or auto-retry. This is intentionally limited, not a remote filesystem sandbox. Remote code runs with the operator's MSI permissions. Never execute agent-written remote code automatically under that identity. Full autonomous code deployment requires MSI-approved isolation (separate identity or equivalent). A Slurm resource request is not a hard institutional quota; site limits apply. Do not run compute on login nodes.
 
-- AGENTS.md / CLAUDE.md: shared operating rules
-- policy.example.json: conservative pilot defaults
-- slurm/smoke.sbatch: CPU-only synthetic example
-- review.py: offline resource-plan validator (not a security sandbox)
-- tests/test_review.py: validator tests
+## Validation
 
-Run locally: `python3 -m unittest discover -s tests`.
-Validate the example plan: `python3 review.py policy.example.json examples/plan.json`.
+`python3 -m unittest discover -s tests`
 
-MSI documentation: https://userdocs.msi.umn.edu/
-UMN AI guidance: https://it.umn.edu/services-technologies/resources/artificial-intelligence-appropriate-use
+The original review.py and policy.example.json remain an offline advisory plan checker, not enforced quotas. Docker and MSI integration require live validation before production. No MSI credentials or data are included.
 
-To reuse, enable Settings > General > Template repository in GitHub, or clone/copy the files into a new project.
+## Reuse
+
+Copy this repository or enable GitHub Settings > General > Template repository. Use separate project workspaces and trusted broker configurations per project.

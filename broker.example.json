@@ -1,0 +1,12 @@
+{
+  "ssh_alias": "agate",
+  "remote_script": "/ABSOLUTE/REVIEWED/PATH/smoke.sbatch",
+  "partition": "SET_APPROVED_PARTITION",
+  "account": "SET_APPROVED_ACCOUNT",
+  "max_minutes": 60,
+  "max_gpus": 1,
+  "max_cpus": 4,
+  "max_memory_gb": 16,
+  "max_submissions": 10,
+  "enabled": false
+}
