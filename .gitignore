@@ -7,3 +7,8 @@ slurm-*.out
 logs/
 results/
 data/
+*.sqlite*
+*.db*
+broker.local.json
+.venv/
+requests/

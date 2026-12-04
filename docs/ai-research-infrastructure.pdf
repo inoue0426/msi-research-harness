@@ -1,0 +1,236 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 2702 >>
+stream
+0.06 0.22 0.26 rg 0 750 612 42 re f
+1 1 1 rg BT /F2 10 Tf 44 766 Td (RESEARCH COMPUTING    /    LABORATORY DESIGN BRIEF) Tj ET
+0.05 0.43 0.42 rg BT /F2 10 Tf 44 714 Td (01   /   EXECUTIVE SUMMARY) Tj ET
+0.09 0.15 0.19 rg BT /F2 24 Tf 44 676 Td (AI-Assisted Research Infrastructure:) Tj ET
+0.09 0.15 0.19 rg BT /F2 22 Tf 44 641 Td (Workstation, Container, and HPC Integration) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 595 Td (Begin with one researcher, one persistent Linux workstation and one synthetic CPU) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 579 Td (experiment. A laptop provides access. The workstation hosts the agent and the project) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 563 Td (record. An operator connects approved jobs to Slurm.) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 534 Td (Design objectives) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 511 Td (Preserve progress after disconnects, make every result traceable to a revision and) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 495 Td (inputs, and keep HPC authorization independent of the agent. Both deployment modes use) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 479 Td (the same protocol and instructions.) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 450 Td (Overall architecture) Tj ET
+0.86 0.93 0.93 rg 44 398 150 35 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 53 411 Td (Laptop / SSH) Tj ET
+0.86 0.93 0.93 rg 226 398 233 35 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 235 411 Td (Workstation / tmux / agent) Tj ET
+0.18 0.45 0.45 RG 1.2 w 194 416 m 226 416 l S
+0.18 0.45 0.45 RG 1.2 w 342 398 m 342 370 l S
+0.86 0.93 0.93 rg 226 335 233 35 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 235 348 Td (Approved project and run record) Tj ET
+0.18 0.45 0.45 RG 1.2 w 342 335 m 342 312 l S
+0.18 0.45 0.45 RG 1.2 w 150 312 m 450 312 l S
+0.18 0.45 0.45 RG 1.2 w 150 312 m 150 292 l S
+0.18 0.45 0.45 RG 1.2 w 450 312 m 450 292 l S
+0.86 0.93 0.93 rg 44 257 216 35 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 53 270 Td (Operator: bounded local pilot) Tj ET
+0.86 0.93 0.93 rg 352 257 215 35 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 361 270 Td (Operator: trusted broker) Tj ET
+0.18 0.45 0.45 RG 1.2 w 450 257 m 450 232 l S
+0.86 0.93 0.93 rg 352 197 215 35 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 361 210 Td (Slurm / allocated compute) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 158 Td (The agent produces requests. The operator controls credentials, reviewed workloads and) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 142 Td (the summaries returned to the project. Raw logs stay in their approved environment.) Tj ET
+0.74 0.81 0.81 rg 44 43 524 1 re f
+0.09 0.15 0.19 rg BT /F1 9 Tf 44 26 Td (AI-Assisted Research Infrastructure   /   Discussion edition) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 545 26 Td (1) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Length 4180 >>
+stream
+0.06 0.22 0.26 rg 0 750 612 42 re f
+1 1 1 rg BT /F2 10 Tf 44 766 Td (RESEARCH COMPUTING    /    LABORATORY DESIGN BRIEF) Tj ET
+0.05 0.43 0.42 rg BT /F2 10 Tf 44 714 Td (02   /   DEPLOYMENT AND SIZING) Tj ET
+0.09 0.15 0.19 rg BT /F2 24 Tf 44 676 Td (Choose the host by measured workload) Tj ET
+0.82 0.90 0.90 rg 44 634 524 28 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 52 643 Td (Decision) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 213 643 Td (Native) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 380 643 Td (Container) Tj ET
+0.94 0.96 0.96 rg 44 606 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 615 Td (Isolation) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 213 615 Td (Dedicated OS identity) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 380 615 Td (One project bind mount) Tj ET
+0.98 0.98 0.98 rg 44 578 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 587 Td (Resource limits) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 213 587 Td (Managed user slice) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 380 587 Td (Engine limits plus host quota) Tj ET
+0.94 0.96 0.96 rg 44 550 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 559 Td (Environment) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 213 559 Td (Lock packages and CLI) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 380 559 Td (Reuse reviewed image ID) Tj ET
+0.98 0.98 0.98 rg 44 522 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 531 Td (Persistence) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 213 531 Td (Project disk and tmux) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 380 531 Td (Project disk; temporary CLI home) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 489 Td (Workstation RAM budgets) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 466 Td (Illustrative decimal GB allocations for a hosted model. Agent budgets include child) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 450 Td (processes. Measure actual peaks before admitting another project.) Tj ET
+0.82 0.90 0.90 rg 44 412 524 28 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 52 421 Td (Installed) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 153 421 Td (Host reserve) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 288 421 Td (Agents) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 401 421 Td (Local research ceiling) Tj ET
+0.94 0.96 0.96 rg 44 384 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 393 Td (16 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 153 393 Td (8 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 288 393 Td (1 x 4 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 401 393 Td (4 GB) Tj ET
+0.98 0.98 0.98 rg 44 356 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 365 Td (32 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 153 365 Td (12 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 288 365 Td (1 x 4 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 401 365 Td (16 GB) Tj ET
+0.94 0.96 0.96 rg 44 328 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 337 Td (64 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 153 337 Td (16 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 288 337 Td (2 x 4 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 401 337 Td (40 GB) Tj ET
+0.98 0.98 0.98 rg 44 300 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 309 Td (128 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 153 309 Td (32 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 288 309 Td (4 x 4 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 401 309 Td (80 GB) Tj ET
+0.94 0.96 0.96 rg 44 272 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 281 Td (256 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 153 281 Td (64 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 288 281 Td (8 x 4 GB) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 401 281 Td (160 GB) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 239 Td (Recommended initial deployment) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 216 Td (Try an existing 32 GB workstation if available. Start one agent at 2 CPUs and 4 GiB,) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 200 Td (with no visible GPU. Use a 10 GiB project quota for the synthetic trial. Reserve local) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 184 Td (GPU access for a separate compute process. Queue workloads that exceed measured RAM,) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 168 Td (VRAM, disk or wall-time budgets.) Tj ET
+0.74 0.81 0.81 rg 44 43 524 1 re f
+0.09 0.15 0.19 rg BT /F1 9 Tf 44 26 Td (AI-Assisted Research Infrastructure   /   Discussion edition) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 545 26 Td (2) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Length 2982 >>
+stream
+0.06 0.22 0.26 rg 0 750 612 42 re f
+1 1 1 rg BT /F2 10 Tf 44 766 Td (RESEARCH COMPUTING    /    LABORATORY DESIGN BRIEF) Tj ET
+0.05 0.43 0.42 rg BT /F2 10 Tf 44 714 Td (03   /   RESEARCH OPERATIONS) Tj ET
+0.09 0.15 0.19 rg BT /F2 24 Tf 44 676 Td (From hypothesis to durable evidence) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 643 Td (Define the decision before running) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 620 Td (Record the hypothesis, authorized data version, split, baseline, control, metric,) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 604 Td (numerical tolerance, seed and resource ceiling. Commit the implementation and test it) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 588 Td (against an independent reference.) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 559 Td (Pilot, compare, stop) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 536 Td (The included synthetic pilot compares equivalent affine transformations on 64 examples.) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 520 Td (A constant predictor and a cyclic shift test two failure modes. Passing the tolerance) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 504 Td (and both comparisons unlocks the 4,096-example run for that revision and seed. Store) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 488 Td (metrics, pass/fail and the next action in SQLite.) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 459 Td (Monitor allocations and preserve receipts) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 436 Td (The trusted broker commits a reservation before submitting a fixed script. Poll the) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 420 Td (known job at a bounded interval. When it leaves the queue, inspect the allocation row in) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 404 Td (accounting and its exit code. Check numerical outputs independently.) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 375 Td (After a confirmed node failure or preemption, an operator may authorize one retry within) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 359 Td (the original budget after checking partial outputs. For a lost receipt, delayed) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 343 Td (accounting, timeout or out-of-memory error, pause and diagnose before allocating more) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 327 Td (compute.) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 298 Td (Resume after disconnect or reboot) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 275 Td (Detach tmux and reattach from another terminal. A workstation reboot ends the local) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 259 Td (session. Restore the durable project record, reconcile scheduler IDs and start the agent) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 243 Td (again. Keep consistent private ledger backups and verify restore behavior with one) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 227 Td (synthetic job.) Tj ET
+0.74 0.81 0.81 rg 44 43 524 1 re f
+0.09 0.15 0.19 rg BT /F1 9 Tf 44 26 Td (AI-Assisted Research Infrastructure   /   Discussion edition) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 545 26 Td (3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 3474 >>
+stream
+0.06 0.22 0.26 rg 0 750 612 42 re f
+1 1 1 rg BT /F2 10 Tf 44 766 Td (RESEARCH COMPUTING    /    LABORATORY DESIGN BRIEF) Tj ET
+0.05 0.43 0.42 rg BT /F2 10 Tf 44 714 Td (04   /   GOVERNANCE AND ROLLOUT) Tj ET
+0.09 0.15 0.19 rg BT /F2 24 Tf 44 676 Td (Decisions for the first deployment) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 643 Td (Security and data governance) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 620 Td (Use individual accounts. Put broker code, SSH identity and ledger outside the agent's) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 604 Td (access. Mount only an approved project. Keep raw logs private and treat imported text as) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 588 Td (untrusted. A hosted agent can transmit material it reads. Obtain approval for the) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 572 Td (provider and data class before any restricted input is accessible.) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 543 Td (Implementation roadmap) Tj ET
+0.82 0.90 0.90 rg 44 511 524 28 re f
+0.09 0.15 0.19 rg BT /F2 10 Tf 52 520 Td (Stage) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 232 520 Td (Acceptance evidence) Tj ET
+0.94 0.96 0.96 rg 44 483 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 492 Td (1. Offline workstation) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 232 492 Td (Tests, pilot and reproducible production report) Tj ET
+0.98 0.98 0.98 rg 44 455 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 464 Td (2. Persistent host) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 232 464 Td (Disconnect/reconnect and restore drill; measured limits) Tj ET
+0.94 0.96 0.96 rg 44 427 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 436 Td (3. MSI CPU smoke) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 232 436 Td (Verified job ID, terminal state and expected sum) Tj ET
+0.98 0.98 0.98 rg 44 399 524 28 re f
+0.09 0.15 0.19 rg BT /F1 10 Tf 52 408 Td (4. GPU or additional projects) Tj ET
+0.09 0.15 0.19 rg BT /F1 10 Tf 232 408 Td (Device allocation, limits and cross-project admission) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 366 Td (Open questions for the PI and IT) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 343 Td (Who owns each machine and its OS accounts? What RAM, GPU, storage quota and backup) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 327 Td (service exist? Will logout terminate background sessions? Which MFA flow, accounts,) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 311 Td (partitions and unattended actions does MSI authorize? Who reviews code, provider access) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 295 Td (and sanitized outputs?) Tj ET
+0.04 0.34 0.35 rg BT /F2 14 Tf 44 266 Td (Evidence and sources) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 243 Td (The repository includes software and a reproducible validation procedure. Hardware) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 227 Td (budgets are proposed starting values. Live workstation, container, GPU and MSI) Tj ET
+0.09 0.15 0.19 rg BT /F1 11 Tf 44 211 Td (acceptance must be established on the selected systems.) Tj ET
+0.09 0.15 0.19 rg BT /F1 9 Tf 44 182 Td (MSI User Docs: userdocs.msi.umn.edu/compute/cluster_info.html) Tj ET
+0.09 0.15 0.19 rg BT /F1 9 Tf 44 167 Td (Slurm accounting: slurm.schedmd.com/sacct.html) Tj ET
+0.09 0.15 0.19 rg BT /F1 9 Tf 44 152 Td (UMN IT: Artificial Intelligence: Appropriate Use of Generative AI Tools) Tj ET
+0.74 0.81 0.81 rg 44 43 524 1 re f
+0.09 0.15 0.19 rg BT /F1 9 Tf 44 26 Td (AI-Assisted Research Infrastructure   /   Discussion edition) Tj ET
+0.09 0.15 0.19 rg BT /F2 10 Tf 545 26 Td (4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+11 0 obj
+<< /Type /Pages /Count 4 /Kids [7 0 R 8 0 R 9 0 R 10 0 R] >>
+endobj
+12 0 obj
+<< /Type /Catalog /Pages 11 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000002907 00000 n 
+0000007138 00000 n 
+0000010171 00000 n 
+0000013696 00000 n 
+0000013833 00000 n 
+0000013970 00000 n 
+0000014107 00000 n 
+0000014245 00000 n 
+0000014322 00000 n 
+trailer
+<< /Size 13 /Root 12 0 R >>
+startxref
+14373
+%%EOF
